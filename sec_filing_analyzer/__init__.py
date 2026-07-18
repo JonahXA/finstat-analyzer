@@ -1,4 +1,4 @@
-"""FinStat Analyzer — automated financial statement analysis from SEC EDGAR."""
+"""SEC Filing Analyzer — automated financial statement analysis from SEC EDGAR."""
 
 __version__ = "1.0.0"
 

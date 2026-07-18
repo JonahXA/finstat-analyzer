@@ -1,6 +1,6 @@
 import pandas as pd
 
-from finstat_analyzer.financials import extract_annual_financials
+from sec_filing_analyzer.financials import extract_annual_financials
 
 
 def test_extracts_three_fiscal_years(sample_facts):

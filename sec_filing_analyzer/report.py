@@ -35,7 +35,7 @@ def render_report(
     percentiles: pd.Series | None = None,
 ) -> str:
     lines: list[str] = []
-    title = f"FinStat Analyzer — {ticker.upper()} ({name})"
+    title = f"SEC Filing Analyzer — {ticker.upper()} ({name})"
     lines += [title, "=" * len(title), ""]
 
     if ratios.empty:

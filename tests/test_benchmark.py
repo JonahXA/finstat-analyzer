@@ -2,7 +2,7 @@ import copy
 
 import pandas as pd
 
-from finstat_analyzer.benchmark import benchmark_peers, latest_ratios
+from sec_filing_analyzer.benchmark import benchmark_peers, latest_ratios
 
 
 class FakeClient:

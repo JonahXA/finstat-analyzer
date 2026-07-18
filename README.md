@@ -1,12 +1,12 @@
-# FinStat Analyzer
+# SEC Filing Analyzer
 
 **Automated financial statement analysis from SEC EDGAR filings.**
 
-FinStat Analyzer pulls XBRL company facts directly from the SEC EDGAR API for any U.S. public company, extracts annual (10-K) financials, computes a full suite of liquidity, leverage, profitability, and efficiency ratios, flags year-over-year trends and red flags, and benchmarks a company against its peers — all from a ticker symbol.
+SEC Filing Analyzer pulls XBRL company facts directly from the SEC EDGAR API for any U.S. public company, extracts annual (10-K) financials, computes a full suite of liquidity, leverage, profitability, and efficiency ratios, flags year-over-year trends and red flags, and benchmarks a company against its peers — all from a ticker symbol.
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Tests](https://github.com/jonah-alsfasser/finstat-analyzer/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/JonahXA/sec-filing-analyzer/actions/workflows/tests.yml/badge.svg)
 
 ## Features
 
@@ -15,13 +15,13 @@ FinStat Analyzer pulls XBRL company facts directly from the SEC EDGAR API for an
 - **15+ financial ratios** — current/quick/cash ratio, debt-to-equity, debt-to-assets, interest coverage, gross/operating/net margin, ROA, ROE, asset turnover, inventory turnover, free cash flow & FCF margin
 - **Trend analysis & red flags** — year-over-year deltas plus rule-based flags (deteriorating margins, sub-1 current ratio, negative FCF, rising leverage)
 - **Peer benchmarking** — side-by-side latest-year ratio comparison with percentile ranks across any peer set
-- **Two interfaces** — a CLI (`finstat analyze AAPL --peers MSFT GOOGL`) and an interactive Streamlit dashboard
+- **Two interfaces** — a CLI (`python -m sec_filing_analyzer analyze AAPL --peers MSFT GOOGL`) and an interactive Streamlit dashboard
 
 ## Quick start
 
 ```bash
-git clone https://github.com/jonah-alsfasser/finstat-analyzer.git
-cd finstat-analyzer
+git clone https://github.com/JonahXA/sec-filing-analyzer.git
+cd sec-filing-analyzer
 pip install -r requirements.txt
 ```
 
@@ -35,13 +35,13 @@ export EDGAR_USER_AGENT="Your Name your-email@example.com"
 
 ```bash
 # Full analysis: financials, ratios, trends, red flags
-python -m finstat_analyzer analyze AAPL --years 5
+python -m sec_filing_analyzer analyze AAPL --years 5
 
 # Benchmark against peers
-python -m finstat_analyzer analyze AAPL --years 5 --peers MSFT GOOGL
+python -m sec_filing_analyzer analyze AAPL --years 5 --peers MSFT GOOGL
 
 # Export to CSV/JSON
-python -m finstat_analyzer analyze AAPL --export out/
+python -m sec_filing_analyzer analyze AAPL --export out/
 ```
 
 ### Dashboard
@@ -55,7 +55,7 @@ Enter a ticker and optional peers to get interactive tables, ratio trend charts,
 ## Example output
 
 ```
-FinStat Analyzer — AAPL (Apple Inc.)
+SEC Filing Analyzer — AAPL (Apple Inc.)
 ====================================
 
 Profitability            FY2021   FY2022   FY2023   FY2024   FY2025
@@ -71,14 +71,14 @@ Red flags
 ## Architecture
 
 ```
-finstat_analyzer/
+sec_filing_analyzer/
 ├── edgar.py        # EDGAR API client (ticker→CIK, companyfacts, caching, rate limiting)
 ├── financials.py   # XBRL tag mapping → normalized annual financials DataFrame
 ├── ratios.py       # Ratio computation suite
 ├── trends.py       # YoY analysis + rule-based red flags
 ├── benchmark.py    # Peer comparison and percentile ranking
 ├── report.py       # Text report rendering
-└── cli.py          # argparse CLI (python -m finstat_analyzer)
+└── cli.py          # argparse CLI (python -m sec_filing_analyzer)
 app.py              # Streamlit dashboard
 tests/              # pytest suite (offline, mocked EDGAR fixtures)
 ```

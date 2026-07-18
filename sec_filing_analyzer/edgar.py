@@ -17,7 +17,7 @@ import requests
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
 DEFAULT_USER_AGENT = os.environ.get(
-    "EDGAR_USER_AGENT", "finstat-analyzer contact@example.com"
+    "EDGAR_USER_AGENT", "sec-filing-analyzer contact@example.com"
 )
 
 

@@ -1,9 +1,9 @@
 import pandas as pd
 import pytest
 
-from finstat_analyzer.financials import extract_annual_financials
-from finstat_analyzer.ratios import compute_ratios
-from finstat_analyzer.trends import red_flags, yoy_changes
+from sec_filing_analyzer.financials import extract_annual_financials
+from sec_filing_analyzer.ratios import compute_ratios
+from sec_filing_analyzer.trends import red_flags, yoy_changes
 
 
 def test_yoy_changes(sample_facts):

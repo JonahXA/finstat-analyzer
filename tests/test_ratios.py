@@ -1,7 +1,7 @@
 import pytest
 
-from finstat_analyzer.financials import extract_annual_financials
-from finstat_analyzer.ratios import compute_ratios
+from sec_filing_analyzer.financials import extract_annual_financials
+from sec_filing_analyzer.ratios import compute_ratios
 
 
 @pytest.fixture

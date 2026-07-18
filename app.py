@@ -1,4 +1,4 @@
-"""FinStat Analyzer — Streamlit dashboard.
+"""SEC Filing Analyzer — Streamlit dashboard.
 
 Run with:  streamlit run app.py
 """
@@ -9,13 +9,13 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from finstat_analyzer.benchmark import benchmark_peers
-from finstat_analyzer.edgar import EdgarClient, EdgarError
-from finstat_analyzer.financials import extract_annual_financials
-from finstat_analyzer.ratios import RATIO_META, compute_ratios
-from finstat_analyzer.trends import red_flags
+from sec_filing_analyzer.benchmark import benchmark_peers
+from sec_filing_analyzer.edgar import EdgarClient, EdgarError
+from sec_filing_analyzer.financials import extract_annual_financials
+from sec_filing_analyzer.ratios import RATIO_META, compute_ratios
+from sec_filing_analyzer.trends import red_flags
 
-st.set_page_config(page_title="FinStat Analyzer", page_icon="📊", layout="wide")
+st.set_page_config(page_title="SEC Filing Analyzer", page_icon="📊", layout="wide")
 
 
 @st.cache_resource
@@ -33,7 +33,7 @@ def load_company(ticker: str, years: int):
     return name, fin, ratios
 
 
-st.title("📊 FinStat Analyzer")
+st.title("📊 SEC Filing Analyzer")
 st.caption("Automated financial statement analysis from SEC EDGAR filings")
 
 with st.sidebar:

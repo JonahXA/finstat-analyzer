@@ -1,7 +1,7 @@
-from finstat_analyzer.financials import extract_annual_financials
-from finstat_analyzer.ratios import compute_ratios
-from finstat_analyzer.report import render_report
-from finstat_analyzer.trends import red_flags
+from sec_filing_analyzer.financials import extract_annual_financials
+from sec_filing_analyzer.ratios import compute_ratios
+from sec_filing_analyzer.report import render_report
+from sec_filing_analyzer.trends import red_flags
 
 
 def test_report_renders(sample_facts):

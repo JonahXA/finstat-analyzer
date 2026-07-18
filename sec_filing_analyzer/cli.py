@@ -1,8 +1,8 @@
 """Command-line interface.
 
 Usage:
-    python -m finstat_analyzer analyze AAPL --years 5 --peers MSFT GOOGL
-    python -m finstat_analyzer analyze AAPL --export out/
+    python -m sec_filing_analyzer analyze AAPL --years 5 --peers MSFT GOOGL
+    python -m sec_filing_analyzer analyze AAPL --export out/
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from .trends import red_flags, yoy_changes
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="finstat_analyzer",
+        prog="sec_filing_analyzer",
         description="Financial statement analysis from SEC EDGAR filings.",
     )
     sub = p.add_subparsers(dest="command", required=True)
